@@ -1,0 +1,24 @@
+{
+  "name": "qa-lab-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "api": "playwright test api_pet.spec.js",
+    "checks": "node checks.js",
+    "measure": "node measure.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@playwright/test": "^1.66.1",
+    "@smithy/config-resolver": "^4.7.2",
+    "@smithy/node-config-provider": "^4.6.2",
+    "artillery": "^2.0.27",
+    "swagger-ui-dist": "^5.36.0"
+  },
+  "private": true
+}

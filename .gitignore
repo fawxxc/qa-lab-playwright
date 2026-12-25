@@ -1,0 +1,13 @@
+node_modules/
+test-results/
+ui-report/
+ui-results.json
+playwright-report/
+evidence/
+*.log
+results.json
+swagger-results.json
+warm.json
+stress.json
+first-400.json
+

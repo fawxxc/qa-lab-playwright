@@ -1,0 +1,22 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><title>AcademyBugs • Варіант 14</title>
+<style>body{font:16px Arial;color:#172b4d;background:#f2f5f9;margin:32px}h1{font-size:26px}main{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}section{background:#e1e8f2;padding:12px;border-radius:12px}h2{font-size:18px;margin:8px 0 16px}article{background:white;padding:15px;border-radius:8px;margin:0 0 12px;line-height:1.4;box-shadow:0 2px 3px #15355b15}b{color:#146964}select{width:100%;padding:6px;border:1px solid #abc;border-radius:4px;color:#243e56;background:white}summary{cursor:pointer}small{display:block;margin:8px 0}button{padding:8px 14px;border:none;background:#174d72;color:white;border-radius:6px;cursor:pointer}</style>
+<h1>AcademyBugs · Дошка перевірок</h1><p>QA Lab 14 · Локальна Kanban-дошка</p><main></main><p><button>Відновити початковий стан</button></p>
+<script>
+const lists=['Вимоги','До перевірки','Дефекти','Завершено'],cards=[
+['UC-01','Переглянути товар','Обрати DNK Yellow Shoes у каталозі. Перевірити модель і доступність вибору кількості.',0],
+['UC-02','Керувати кошиком','Додати товар і звірити склад кошика після зміни кількості.',0],
+['RT-03','Повторний тест суми','Після виправлення BR-01 перевірити підсумок для 1 та 2 пар.',1],
+['RT-04','Повторний тест пошуку','Після виправлення BR-02 перевірити запити з результатами й без них.',1],
+['BR-01 · Major','Завищена сума замовлення','UI-03. Дві пари і доставка дають $97,99. Показано $197,99.',2],
+['BR-02 · Major','Пошук повертає 404','UI-04. Ввести Hoodie в Product Search у картці DNK Yellow Shoes і натиснути Search.',2],
+['UI-01 · Pass','DNK Yellow Shoes','Відкриття товару з каталогу. Перевірено заголовок і поле кількості.',3],
+['UI-02 · Pass','Blue Tshirt','Перехід до кошика та перевірка назви.',3],
+['UI-03 · Fail','Розрахунок замовлення','Спостереження ПЗ 8. Див. BR-01.',3],
+['UI-04 · Fail','Пошук Hoodie','Спостереження ПЗ 11. Див. BR-02.',3]];
+lists.splice(2,0,'У роботі');cards.forEach(c=>{if(c[3]>=2)c[3]++});
+let state=JSON.parse(localStorage.getItem('qa14board')||'null')||cards.map(c=>c[3]);
+function draw(){document.querySelector('main').innerHTML=lists.map((l,i)=>'<section><h2>'+l+'</h2>'+cards.map(([id,t,desc],j)=>state[j]===i?'<article><b>'+id+'</b><details><summary>'+t+'</summary><small>'+desc+'</small></details><select aria-label="'+id+'" onchange="move('+j+',+this.value)">'+lists.map((v,k)=>'<option value="'+k+'" '+(k===i?'selected':'')+'>'+v+'</option>').join('')+'</select></article>':'').join('')+'</section>').join('')}
+function move(j,k){state[j]=k;localStorage.setItem('qa14board',JSON.stringify(state));draw()}
+document.querySelector('button').onclick=()=>{localStorage.removeItem('qa14board');location.reload()};draw()
+</script></html>
+

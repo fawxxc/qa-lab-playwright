@@ -1,0 +1,17 @@
+config:
+  processor: './payload.cjs'
+  target: "http://127.0.0.1:43114/v2"
+  phases:
+    - duration: 10
+      arrivalRate: 5
+  environments:
+    stress:
+      phases:
+        - duration: 20
+          arrivalRate: 50
+scenarios:
+  - name: "Local create pet"
+    flow:
+      - post:
+          url: "/pet"
+          beforeRequest: "buildPet"
