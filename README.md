@@ -1,3 +1,25 @@
+# QA Lab — Playwright, API & Load Testing
+
+Навчальний проєкт автоматизованого тестування вебінтерфейсу, локального API й навантаження.
+
+**Стек:** JavaScript · Node.js · Playwright · Swagger UI · Artillery · GitHub Actions
+
+## Сценарії
+
+- UI-тести навчального сайту AcademyBugs.
+- API-тест CRUD ресурсу Pet із перевіркою даних у Swagger UI.
+- Навантажувальні сценарії Artillery проти локального сервера.
+- Дошка завдань і підготовлений workflow CI.
+
+**Підтвердження:** [успішний запуск GitHub Actions](https://github.com/fawxxc/qa-lab-playwright/actions/runs/51836916683).
+
+[UI tests](tests/academybugs.spec.js) · [API tests](tests/api_pet.spec.js) · [Load test](load-test.yml) · [CI workflow](.github/workflows/playwright.yml)
+
+Нижче — команди запуску та обмеження середовища.
+
+<details>
+<summary>Детальний навчальний звіт та матеріали</summary>
+
 # Практичні роботи 13–20 • ІПЗ-4.01
 Варіант 14. Самостійний навчальний проєкт. UI, API та навантажувальні тести.
 
@@ -14,3 +36,7 @@
 ## Відтворення
 Виконувати команди послідовно. Сценарій перевірки через Swagger UI використовує порт 43115, окремий сервер та автотест — 43114. Порти 43114 і 43115 мають бути вільні.  Показники локальної швидкодії залежать від середовища.
 
+</details>
+
+---
+[Усі проєкти / Developer Portfolio](https://github.com/fawxxc/l5-6/blob/main/PORTFOLIO.md)
